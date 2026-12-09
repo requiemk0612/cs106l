@@ -53,7 +53,9 @@ bool SimulateNFA(NFA& nfa, string input) {
         set<int> nextStates;
         for (set<int>::iterator itr_cst = currStates.begin(); itr_cst != currStates.end(); ++itr_cst) {
             pair<multimap<pair<int, char>, int>::iterator, 
-            multimap<pair<int, char>, int>::iterator> tran_pair = nfa.transitions.equal_range(make_pair(*itr_cst, *itr_inp));
+            multimap<pair<int, char>, int>::iterator> tran_pair = 
+            nfa.transitions.equal_range(make_pair(*itr_cst, *itr_inp));
+            
             for (; tran_pair.first != tran_pair.second; ++tran_pair.first) {
                 nextStates.insert(tran_pair.first->second);
             }
